@@ -50,7 +50,7 @@ p{margin:0 0 1em}
 .word{font-family:Merriweather,Georgia,serif;font-weight:900;font-size:21px;line-height:1;letter-spacing:-.01em}
 .word b{color:var(--gold);font-weight:900}
 .word span{color:var(--royal)}
-.word small{display:block;font:italic 600 12px/1.3 "Nunito Sans",sans-serif;color:var(--muted);letter-spacing:0;margin-top:3px}
+.word small{display:block;font:italic 600 13px/1.3 "Nunito Sans",sans-serif;color:var(--muted);letter-spacing:0;margin-top:3px}
 .links{display:flex;gap:4px;align-items:center}
 .links a{position:relative;padding:10px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:16px}
 .links a::after{content:"";position:absolute;left:12px;right:12px;bottom:5px;height:3px;border-radius:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
@@ -163,7 +163,7 @@ p{margin:0 0 1em}
 .grid .card:nth-child(4n+4) .ico::after{border-color:#e4aa16}
 .ico svg{width:30px;height:30px}
 .tag{display:inline-block;font-size:13px;font-weight:800;color:var(--maroon);background:color-mix(in srgb,var(--maroon) 10%,transparent);padding:4px 10px;border-radius:999px;margin-bottom:10px}
-.more{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-weight:800;text-decoration:none}
+.more{display:inline-flex;align-items:center;gap:6px;margin-top:6px;min-height:44px;font-weight:800;text-decoration:none}
 .more::after{content:"→";transition:transform .3s}
 .more:hover::after{transform:translateX(4px)}
 
@@ -275,7 +275,8 @@ footer .cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(
 footer h3{color:#fff;font-size:17px;margin-bottom:12px}
 footer a{color:#fff;text-decoration:none}
 footer a:hover{color:var(--gold2)}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+footer li a,footer p+a,.legal a{display:inline-flex;align-items:center;min-height:44px}
 footer .word span{color:#fff}
 footer .brand{margin-bottom:12px}
 .legal{border-top:1px solid rgba(255,255,255,.12);margin-top:36px;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:14px}
@@ -341,7 +342,7 @@ footer .brand{margin-bottom:12px}
 .links{position:fixed;inset:72px 0 auto;flex-direction:column;align-items:stretch;background:var(--bg);padding:12px max(5vw,16px) 20px;border-bottom:1px solid var(--line);transform:translateY(-120%);transition:transform .45s var(--ease);z-index:-1}
 .open .links{transform:none}
 .links a{padding:14px 12px;font-size:18px}
-.links a::after{bottom:8px}
+.links a::after{bottom:8px;right:auto;width:32px}
 .menu{display:block}
 .nav .btn.gold{display:none}
 .hero-top,.split,.contact,.feature{grid-template-columns:minmax(0,1fr)}
@@ -349,6 +350,13 @@ footer .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
 @media(max-width:600px){
 body{font-size:16px}
+.hero .wrap{display:flex;flex-direction:column}
+.hero .hero-top{display:contents}
+.hero .hero-top>:first-child{order:1}
+.hero .scene{order:2;margin-top:4px}
+.hero .hero-top>.info,.hero .hero-top>.building{order:3;margin-top:20px}
+.hero .hero-top>.building{margin-top:8px}
+.page-hero .hero-top>.info{margin-bottom:28px}
 .fields{grid-template-columns:minmax(0,1fr)}
 .cta{grid-template-columns:minmax(0,1fr)}
 footer .cols{grid-template-columns:minmax(0,1fr)}

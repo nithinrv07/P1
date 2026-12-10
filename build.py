@@ -79,7 +79,7 @@ def page(fname, title, search, desc, body):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="%s">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 %s
@@ -87,7 +87,7 @@ def page(fname, title, search, desc, body):
 %s
 </main>
 %s
-<script src="main.js?v=5"></script>
+<script src="main.js?v=6"></script>
 </body>
 </html>
 ''' % (title, search, desc, FONTS, header(fname), body, FOOTER)
@@ -172,18 +172,18 @@ def cycle_block(intro):
     for k, (n, _) in enumerate(names):
         a = math.radians(-90 + 60 * k)
         x, y = 260 + 190 * math.cos(a), 260 + 190 * math.sin(a)
-        nodes += ('<g class="node"><circle cx="%.1f" cy="%.1f" r="48" fill="#ffffff" stroke="#0d255f" stroke-width="4"/>'
-                  '<text x="%.1f" y="%.1f" text-anchor="middle" font-family="Lexend,sans-serif" font-size="14" font-weight="600" fill="#0d255f">%s</text></g>') % (x, y, x, y + 5, n)
+        nodes += ('<g class="node"><circle cx="%.1f" cy="%.1f" r="56" fill="#ffffff" stroke="#0d255f" stroke-width="4"/>'
+                  '<text x="%.1f" y="%.1f" text-anchor="middle" font-family="Lexend,sans-serif" font-size="19" font-weight="600" fill="#0d255f">%s</text></g>') % (x, y, x, y + 7, n)
     steps = ''.join('<li><div><b>%s</b><span>%s</span></div></li>' % s for s in names)
     return '''<div class="split">
 <div class="cycle rv"><svg viewBox="0 0 520 520" role="img" aria-label="The Caliber learning cycle: Learn, Understand, Practice, Apply, Assess and Improve, repeating in a circle.">
 <circle cx="260" cy="260" r="190" fill="none" stroke="var(--line)" stroke-width="16"/>
 <circle cx="260" cy="260" r="190" fill="none" stroke="#e4aa16" stroke-width="4" stroke-dasharray="6 14" opacity=".8"/>
-<g class="orbit"><circle cx="260" cy="70" r="14" fill="#e4aa16" stroke="#fff" stroke-width="4"/></g>
+<g class="orbit"><circle cx="260" cy="70" r="16" fill="#e4aa16" stroke="#fff" stroke-width="4"/></g>
 ''' + nodes + '''
-<image href="assets/logo-shield.png" x="200" y="178" width="120" height="118"/>
-<text x="260" y="326" text-anchor="middle" font-family="Lexend,sans-serif" font-size="15" font-weight="600" fill="var(--ink)">Learn → Improve</text>
-<text x="260" y="346" text-anchor="middle" font-family="Nunito Sans,sans-serif" font-size="14" fill="var(--muted)">and round again, stronger</text>
+<image href="assets/logo-shield.png" x="205" y="170" width="110" height="108"/>
+<text x="260" y="330" text-anchor="middle" font-family="Lexend,sans-serif" font-size="21" font-weight="600" fill="var(--ink)">Learn → Improve</text>
+<text x="260" y="356" text-anchor="middle" font-family="Nunito Sans,sans-serif" font-size="18" fill="var(--muted)">and round again</text>
 </svg></div>
 <div>''' + intro + '<ol class="steps cyc">' + steps + '</ol></div></div>'
 
