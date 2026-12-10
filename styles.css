@@ -5,7 +5,7 @@
    TYPE    Merriweather 900 for the wordmark, Lexend for headings, Nunito Sans for text, Caveat for handwriting
    LAYOUT  navy graph-paper hero with title across the top and a wide scene beneath; white and pale-blue bands below; phone stacks title, picture, actions */
 
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#fdf8ee,#081634);
 --soft:light-dark(#f6eedc,#0d1e48);
 --card:light-dark(#fffdf7,#102458);
@@ -22,8 +22,6 @@
 --page:light-dark(#ffffff,#eef1fb);
 --r:18px;
 --ease:cubic-bezier(.2,.8,.2,1)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
