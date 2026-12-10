@@ -2,6 +2,8 @@
 Edit the page bodies below, then run:  python3 build.py
 """
 
+import re
+
 FONTS = ('https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Lexend:wght@500;600;700'
          '&family=Merriweather:wght@900&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap')
 
@@ -35,7 +37,8 @@ ICONS = {
 
 def ic(name):
     return ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
-            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[name] + '</svg>')
+            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            + re.sub(r'<(path|circle|rect) ', r'<\1 pathLength="1" ', ICONS[name]) + '</svg>')
 
 PAGES = [('index.html', 'Home'), ('about.html', 'About us'), ('courses.html', 'Courses'),
          ('gallery.html', 'Gallery'), ('contact.html', 'Contact us')]
@@ -48,7 +51,7 @@ def header(cur):
 <div class="links" id="links">%s</div>
 <a class="btn gold" href="contact.html">Enquire now</a>
 <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links"><i></i><i></i><i></i></button>
-</nav></header>''' % links
+</nav><div class="progress" aria-hidden="true"></div></header>''' % links
 
 FOOTER = '''<footer>
 <div class="wrap">
@@ -76,7 +79,7 @@ def page(fname, title, search, desc, body):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="%s">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 %s
@@ -84,7 +87,7 @@ def page(fname, title, search, desc, body):
 %s
 </main>
 %s
-<script src="main.js?v=3"></script>
+<script src="main.js?v=5"></script>
 </body>
 </html>
 ''' % (title, search, desc, FONTS, header(fname), body, FOOTER)

@@ -20,6 +20,30 @@ document.addEventListener('click', e => {
 });
 addEventListener('pageshow', e => { if (e.persisted) document.body.classList.remove('leaving'); });
 
+/* scroll reveal and progress bar */
+const bar = $('.progress');
+const setBar = () => { if (bar) { const h = document.documentElement.scrollHeight - innerHeight; bar.style.setProperty('--p', h > 0 ? Math.min(1, scrollY / h) : 0); } };
+addEventListener('scroll', setBar, {passive: true}); addEventListener('resize', setBar); setBar();
+if (!reduce && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('js');
+  const targets = $$('main .band:not(.hero) h2, main .band:not(.hero) .lead, .head .btn, .card, .steps li, .also, .fbox, .quote, .cta, .cycle, .tabs, form, .masonry .shot');
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('seen'); io.unobserve(en.target); }
+  }), {rootMargin: '0px 0px -8% 0px', threshold: 0.12});
+  const groups = new Map();
+  targets.forEach(el => {
+    if (el.closest('.hero') || el.closest('.reveal')) return;
+    el.classList.add('reveal');
+    const p = el.parentElement, n = groups.get(p) || 0;
+    groups.set(p, n + 1);
+    el.style.setProperty('--d', Math.min(n, 6) * 110 + 'ms');
+    if (el.matches('.split > :first-child')) el.classList.add('from-left');
+    else if (el.matches('.split > :last-child')) el.classList.add('from-right');
+    else if (el.matches('.cta, .cycle')) el.classList.add('zoom');
+    io.observe(el);
+  });
+}
+
 /* header */
 const top = $('.top');
 const onScroll = () => top && top.classList.toggle('scrolled', scrollY > 8);
