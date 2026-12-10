@@ -6,12 +6,12 @@
    LAYOUT  navy graph-paper hero with title across the top and a wide scene beneath; white and pale-blue bands below; phone stacks title, picture, actions */
 
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#081634);
---soft:light-dark(#f2f5fc,#0d1e48);
---card:light-dark(#ffffff,#102458);
+--bg:light-dark(#fdf8ee,#081634);
+--soft:light-dark(#f6eedc,#0d1e48);
+--card:light-dark(#fffdf7,#102458);
 --ink:light-dark(#0d1b3e,#eef2ff);
 --muted:light-dark(#46557a,#b1bcdb);
---line:light-dark(#dce3f2,#233a74);
+--line:light-dark(#e9dfc8,#233a74);
 --navy:light-dark(#0d255f,#06122e);
 --navy2:light-dark(#0a1d4b,#040c22);
 --royal:light-dark(#1d4fb8,#7fa2ff);
