@@ -9,9 +9,9 @@ FONTS = ('https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Lexend
 
 PHONE1, PHONE1_TEL = '+91 93448 47179', '+919344847179'
 PHONE2, PHONE2_TEL = '+91 80560 01503', '+918056001503'
-WA = 'https://wa.me/918056001503'
+WA = 'https://wa.me/919344847179'
 EMAIL = 'caliber4edu@gmail.com'
-ADDRESS = 'First Floor, Krupa Villa, 1, Varadharajapuram Main Rd, opposite to VST Gym, Pallikaranai, Chennai, Tamil Nadu 600100'
+ADDRESS = 'First Floor, Krupa Villa, 1, Varadharajapuram Main Rd, opposite to VST Gym, Pallikaranai / Medavakkam, Chennai, Tamil Nadu 600100'
 MAPS = 'https://www.google.com/maps/search/?api=1&query=Caliber+Education+Varadharajapuram+Main+Rd+Pallikaranai+Chennai+600100'
 
 ICONS = {
@@ -32,6 +32,9 @@ ICONS = {
  'chart': '<path d="M3 20h18M6 16v-4M11 16V8M16 16v-6M20 5l-5 4-4-2-5 4"/>',
  'check': '<path d="m5 12 5 5 9-10"/>',
  'clock': '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ 'root': '<path d="M2 13h3l3 7 5-16h9"/><path d="m14 10 5 6M19 10l-5 6"/>',
+ 'integral': '<path d="M13 3.5c-1.6-1-4 0-4 2.5v12c0 2.5-2.4 3.5-4 2.5"/><path d="m15 11 5 6M20 11l-5 6"/>',
+ 'lotus': '<path d="M12 20c-4.5 0-8.5-2.2-9.5-5.5 3.2-1 6.6.2 9.5 2.6 2.9-2.4 6.3-3.6 9.5-2.6-1 3.3-5 5.5-9.5 5.5z"/><path d="M12 17c-2.2-2.2-3.2-5-3-8.5 1.4.6 2.4 1.7 3 3.2.6-1.5 1.6-2.6 3-3.2.2 3.5-.8 6.3-3 8.5z"/>',
  'target': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
 }
 
@@ -49,7 +52,6 @@ def header(cur):
 <header class="top"><nav class="nav" aria-label="Main">
 <a class="brand" href="index.html"><img src="assets/logo-shield.png" alt="" width="44" height="44"><span class="word"><b>Caliber</b> <span>Education</span><small>Learning made simple</small></span></a>
 <div class="links" id="links">%s</div>
-<a class="btn gold" href="contact.html">Enquire now</a>
 <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links"><i></i><i></i><i></i></button>
 </nav><div class="progress" aria-hidden="true"></div></header>''' % links
 
@@ -62,7 +64,7 @@ FOOTER = '''<footer>
 <div><h3>Call us</h3><ul><li><a href="tel:%s">%s</a></li><li><a href="tel:%s">%s</a></li><li><a href="%s">WhatsApp us</a></li><li><a href="mailto:%s">%s</a></li></ul></div>
 <div><h3>Visit us</h3><p>%s</p><a href="%s">Open in Google Maps →</a></div>
 </div>
-<div class="legal"><span>© <span class="year">2026</span> Caliber Education, Pallikaranai, Chennai</span><a href="https://www.calibereducation.in">www.calibereducation.in</a></div>
+<div class="legal"><span>© <span class="year">2026</span> Caliber Education, Pallikaranai / Medavakkam, Chennai</span><a href="https://www.calibereducation.in">www.calibereducation.in</a></div>
 </div>
 </footer>''' % (''.join('<li><a href="%s">%s</a></li>' % p for p in PAGES), PHONE1_TEL, PHONE1, PHONE2_TEL, PHONE2, WA, EMAIL, EMAIL, ADDRESS, MAPS)
 
@@ -79,7 +81,7 @@ def page(fname, title, search, desc, body):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="%s">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 %s
@@ -87,7 +89,7 @@ def page(fname, title, search, desc, body):
 %s
 </main>
 %s
-<script src="main.js?v=6"></script>
+<script src="main.js?v=7"></script>
 </body>
 </html>
 ''' % (title, search, desc, FONTS, header(fname), body, FOOTER)
@@ -196,12 +198,13 @@ def cta(title, text):
 
 PROGRAMMES = [
  ('Foundation level', 'Mathematics for Grades 6–8', 'calc', 'Build strong foundations in arithmetic, algebra, geometry and problem-solving while developing confidence with mathematics.', 'courses.html#grade-7'),
- ('Foundation level', 'Mathematics for Grades 9–10', 'book', 'Strengthen conceptual understanding, improve problem-solving skills and prepare systematically for school and board examinations.', 'courses.html#grade-10'),
+ ('Intermediate level', 'Mathematics for Grades 9–10', 'root', 'Strengthen conceptual understanding, improve problem-solving skills and prepare systematically for school and board examinations.', 'courses.html#grade-10'),
  ('Advanced level', 'Mathematics for Grades 11–12', 'sigma', 'Focused learning to develop deeper mathematical understanding, accuracy and exam readiness.', 'courses.html#grade-12'),
- ('Expert level', 'Engineering & Diploma courses', 'gear', 'Developing a specialist level of mathematical understanding and real-world applications, to be future ready.', 'contact.html'),
+ ('Expert level', 'Engineering & Diploma courses', 'integral', 'Developing a specialist level of mathematical understanding and real-world applications, to be future ready.', 'contact.html'),
  ('Skill programme', 'Maths Fluency Builder', 'bolt', 'Develop faster and more accurate calculation skills through structured practice in number sense, mental mathematics and essential mathematical operations.', 'courses.html#mental-maths'),
  ('Competitive', 'Olympiad & Competitive Mathematics', 'trophy', 'Challenge mathematical thinking with logical reasoning, analytical problems and higher-order problem-solving.', 'courses.html#olympiad'),
  ('Competitive', 'IIT-JEE Foundation', 'cap', 'Build the conceptual depth and problem-solving mindset required for advanced mathematics and future competitive examinations.', 'contact.html'),
+ ('Mind & focus', 'Young Minds Program (YMP)', 'lotus', 'Boost focus, memory and concentration through yoga asanas, mudras, pranayama and brain games.', 'courses.html#young-minds'),
 ]
 
 def prog_cards(items, linktext='Learn more'):
@@ -215,7 +218,7 @@ home = '''<section class="hero band">
 <div class="hero-top">
 <div>
 <h1>Building strong foundations. <span class="gold">Creating confident learners.</span></h1>
-<p class="lead">Focused Mathematics coaching for Grades 6–12 (CBSE), now at Pallikaranai, Chennai.</p>
+<p class="lead">Focused Mathematics coaching for Grades 6–12 (CBSE), now at Pallikaranai / Medavakkam, Chennai.</p>
 <ul class="pills"><li>Concept clarity</li><li>Maths fluency</li><li>Problem solving</li><li>Exam readiness</li></ul>
 <div class="cta-row"><a class="btn gold" href="contact.html">Enquire now</a><a class="btn line" href="courses.html">View courses</a></div>
 </div>
@@ -224,7 +227,7 @@ home = '''<section class="hero band">
 <ul>
 <li>''' + ic('check') + '''<span>CBSE Grades 6 to 12, IIT-JEE Foundation and Math Olympiad</span></li>
 <li>''' + ic('phone') + '''<span><a href="tel:''' + PHONE1_TEL + '">93448 47179</a> · <a href="tel:' + PHONE2_TEL + '''">80560 01503</a></span></li>
-<li>''' + ic('pin') + '''<span>First Floor, Krupa Villa, Varadharajapuram Main Rd, opposite VST Gym, Pallikaranai</span></li>
+<li>''' + ic('pin') + '''<span>First Floor, Krupa Villa, Varadharajapuram Main Rd, opposite VST Gym, Pallikaranai / Medavakkam</span></li>
 </ul>
 </aside>
 </div>
@@ -257,7 +260,7 @@ home = '''<section class="hero band">
 </div></section>
 
 <section class="band"><div class="wrap">
-<div class="head"><div><h2>Learning programmes for every stage</h2><p class="lead">From Grade 6 foundations to engineering and diploma mathematics.</p></div><a class="btn blue" href="courses.html">View all courses</a></div>
+<div class="head"><div><h2>Learning programmes for every stage</h2><p class="lead">From Grade 6 – 12 (CBSE), Competitive exams, Engineering and diploma mathematics.</p></div><a class="btn blue" href="courses.html">View all courses</a></div>
 ''' + prog_cards(PROGRAMMES[:4]) + '''
 </div></section>
 
@@ -274,7 +277,7 @@ home = '''<section class="hero band">
 <li><div><b>Progress before perfection</b><span>Consistent progress, learning from mistakes.</span></div></li>
 </ol>
 </div></section>
-''' + cta('Give your child a stronger foundation in mathematics', 'Visit us at Pallikaranai, call us, or send an enquiry and we’ll get back to you as soon as possible.')
+''' + cta('Give your child a stronger foundation in mathematics', 'Visit us at Pallikaranai / Medavakkam, call us, or send an enquiry and we’ll get back to you as soon as possible.')
 
 home = home.replace('<ol class="steps rv" style="counter-reset:s">', '<ol class="steps plain rv">')
 
@@ -330,7 +333,7 @@ about = '''<section class="hero band page-hero">
 </div>
 <div class="card founder rv">
 <svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="sp" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><circle cx="60" cy="60" r="56" fill="#e4aa16"/><circle cx="60" cy="60" r="48" fill="none" stroke="#0d255f" stroke-width="1.5"/><text font-family="Lexend,sans-serif" font-size="10.5" font-weight="600" fill="#0d255f" letter-spacing="1.5"><textPath href="#sp">CALIBER EDUCATION · LEARNING MADE SIMPLE ·</textPath></text><path d="M42 60 l12 13 l26 -28" fill="none" stroke="#0d255f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<div><h3>Mrs. Levae Pushpa</h3><p>Leads Caliber Education</p>
+<div><h3>Mrs. Levae Pushpa</h3><p>Center head &amp; Lead trainer</p>
 <ul class="facts"><li>Postgraduate in Engineering</li><li>Over a decade of teaching, coaching and mentoring</li><li>Specialised coaching in Mathematics</li></ul></div>
 </div>
 </div></section>
@@ -351,63 +354,77 @@ about = '''<section class="hero band page-hero">
 <section class="band soft"><div class="wrap">
 ''' + cycle_block('<h2>How learning happens at Caliber</h2><p class="lead">We don’t just teach students to solve today’s problem. We prepare them to solve the next one independently.</p>') + '''
 </div></section>
-''' + cta('Come and meet us at Pallikaranai', 'Talk to us about your child’s grade, school and goals, and we’ll suggest the right programme.')
+''' + cta('Come and meet us at Pallikaranai / Medavakkam', 'Talk to us about your child’s grade, school and goals, and we’ll suggest the right programme.')
 
 # ---------- COURSES ----------
 steps_svg = ''
-labels = ['Grades 6–8', 'Grades 9–10', 'Grades 11–12', 'Engineering & Diploma']
-cols = ['#1d4fb8', '#1a43a0', '#7d1f2e', '#e4aa16']
-for k, n in enumerate(labels):
-    x, top = 160 + 220 * k, 270 - (60 + 50 * k)
-    tc = '#0d1b3e' if k == 3 else '#fff'
-    steps_svg += ('<g class="drop" style="animation-delay:%.2fs"><rect x="%d" y="%d" width="214" height="%d" rx="8" fill="%s"/>'
-                  '<rect x="%d" y="%d" width="198" height="5" rx="2" fill="#fff" opacity=".2"/>'
-                  '<text x="%d" y="%d" text-anchor="middle" font-family="Lexend,sans-serif" font-size="17" font-weight="600" fill="%s">%s</text></g>') % (
-        .15 * k, x, top, 270 - top + 10, cols[k], x + 8, top + 6, x + 107, top + 34, tc, n)
-COURSE_SCENE = '''<svg viewBox="0 0 1200 290" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A gold token hops up four steps: Grades 6 to 8, Grades 9 to 10, Grades 11 to 12, and Engineering and Diploma.">
+labels = [['Grades 6–8'], ['Grades 9–10'], ['Grades 11–12'], ['Olympiad &amp;', 'Competitive Maths'], ['Engineering &amp;', 'Diploma']]
+cols = ['#2b5bd0', '#1d4fb8', '#1a43a0', '#7d1f2e', '#e4aa16']
+for k, lines in enumerate(labels):
+    x, top = 70 + 214 * k, 270 - (50 + 40 * k)
+    tc = '#0d1b3e' if k == 4 else '#fff'
+    txt = ''.join('<tspan x="%d" dy="%d">%s</tspan>' % (x + 104, 0 if j == 0 else 20, t) for j, t in enumerate(lines))
+    steps_svg += ('<g class="drop" style="animation-delay:%.2fs"><rect x="%d" y="%d" width="208" height="%d" rx="8" fill="%s"/>'
+                  '<rect x="%d" y="%d" width="192" height="5" rx="2" fill="#fff" opacity=".2"/>'
+                  '<text y="%d" text-anchor="middle" font-family="Lexend,sans-serif" font-size="17" font-weight="600" fill="%s">%s</text></g>') % (
+        .15 * k, x, top, 270 - top + 10, cols[k], x + 8, top + 6, top + 31, tc, txt)
+COURSE_SCENE = '''<svg viewBox="0 0 1200 290" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A gold token hops up five steps: Grades 6 to 8, Grades 9 to 10, Grades 11 to 12, Olympiad and Competitive Maths, and Engineering and Diploma.">
 ''' + SYMBOLS + '''
 <rect x="-100" y="272" width="1400" height="40" fill="#0a1d4b"/><rect x="-100" y="272" width="1400" height="4" fill="#2b5bd0"/>
 ''' + steps_svg + '''
-<g class="hop" style="transform:translate(930px,36px)"><circle r="20" fill="#f5c842" stroke="#fff" stroke-width="4"/><path d="M-8 0 l5 6 l11 -12" fill="none" stroke="#0d255f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="hop" style="transform:translate(1030px,36px)"><circle r="20" fill="#f5c842" stroke="#fff" stroke-width="4"/><path d="M-8 0 l5 6 l11 -12" fill="none" stroke="#0d255f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
 </svg>'''
+
+# phone version: the same five steps as rows, climbing upwards
+msteps = ''
+mlabels = ['Grades 6–8', 'Grades 9–10', 'Grades 11–12', 'Olympiad &amp; Competitive Maths', 'Engineering &amp; Diploma']
+for k, n in enumerate(mlabels):
+    y, w = 370 - 12 - (k + 1) * 66, 300 + 64 * k
+    tc = '#0d1b3e' if k == 4 else '#fff'
+    msteps += ('<g class="drop" style="animation-delay:%.2fs"><rect x="22" y="%d" width="%d" height="58" rx="10" fill="%s"/>'
+               '<text x="40" y="%d" font-family="Lexend,sans-serif" font-size="23" font-weight="600" fill="%s">%s</text></g>') % (
+        .15 * k, y, w, cols[k], y + 37, tc, n)
+COURSE_SCENE_M = ('<svg class="m" viewBox="0 0 600 370" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'
+    '<rect x="-100" y="358" width="800" height="40" fill="#0a1d4b"/><rect x="-100" y="358" width="800" height="4" fill="#2b5bd0"/>'
+    + msteps +
+    '<g class="hopm" style="transform:translate(548px,57px)"><circle r="17" fill="#f5c842" stroke="#fff" stroke-width="4"/><path d="M-7 0 l4 5 l10 -11" fill="none" stroke="#0d255f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg>')
 
 courses = '''<section class="hero band page-hero">
 <div class="wrap">
 <div class="hero-top">
 <div>
 <h1>Learning programmes designed for every stage</h1>
-<p class="lead">Specialised coaching in Mathematics, from Grade 6 foundations to engineering and diploma maths, following the CBSE syllabus.</p>
+<p class="lead">Specialised coaching in Mathematics. From Grade 6 – 12 (CBSE), Competitive exams, Quantitative Aptitude, Engineering and diploma mathematics.</p>
 </div>
 <aside class="info"><h2>Not sure which programme fits?</h2><p style="margin:0 0 14px">Tell us the class and school, and we’ll guide you.</p><a class="btn blue" href="contact.html">Send an enquiry</a></aside>
 </div>
-<div class="scene">''' + COURSE_SCENE + '''</div>
+<div class="scene">''' + COURSE_SCENE.replace('<svg ', '<svg class="d" ', 1) + COURSE_SCENE_M + '''</div>
 </div>
 </section>
 
 <section class="band"><div class="wrap">
-<div class="head"><div><h2>All programmes</h2><p class="lead">Seven programmes across foundation, advanced, expert and competitive levels.</p></div></div>
+<div class="head"><div><h2>All programmes</h2><p class="lead">Different programmes across foundation, advanced, expert and competitive levels.</p></div></div>
 ''' + prog_cards(PROGRAMMES, 'See details') + '''
 <div class="also rv"><h3>Also offered</h3><ul>
 <li>''' + ic('bridge') + '''<span><b>Bridge Course</b> CBSE Grades 9 to 12</span></li>
 <li>''' + ic('chart') + '''<span><b>Quantitative Aptitude</b></span></li>
-<li>''' + ic('people') + '''<span><b>Young Minds Program</b> Grades 6 to 12 and college students</span></li>
 </ul></div>
 </div></section>
 
 <section class="band soft" id="syllabus-section"><div class="wrap">
-<div class="head"><div><h2 id="sylTitle">Grade 10 programme</h2><p class="lead">What each grade covers, grouped into six skill areas.</p></div></div>
+<div class="head"><div><h2 id="sylTitle">CBSE Grade programs</h2><p class="lead">What each grade covers, grouped into six skill areas. Choose a grade.</p></div></div>
 <div class="tabs" id="gradeTabs" role="tablist" aria-label="Choose a grade"></div>
 <div class="syl" id="syllabus" role="tabpanel" aria-labelledby="sylTitle"></div>
 </div></section>
 
 <section class="band"><div class="wrap">
-<div class="head"><div><h2>Featured programmes</h2><p class="lead">Two programmes for Grades 6, 7 and 8 that build speed and depth alongside school maths.</p></div></div>
+<div class="head"><div><h2>Featured programmes</h2><p class="lead">Programmes that build speed, depth and focus alongside school maths.</p></div></div>
 <div class="feature">
 <article class="fbox rv" id="olympiad">
 <span class="tag" style="background:#e4aa16;color:#0d1b3e">Enrol now · limited seats</span>
 <h3>Foundation Math Olympiad Training</h3>
 <p>Build a strong mathematical foundation and prepare for National and International Olympiads.</p>
-<dl><dt>Eligibility</dt><dd>Grades 6, 7 and 8</dd><dt>Duration</dt><dd>6-month course</dd><dt>Modules</dt><dd>Module 1 (3 months) and Module 2 (3 months). All modules are independent of each other.</dd><dt>Fee</dt><dd><span class="price">₹2,500</span> per module</dd><dt>Starts</dt><dd>Academic year 2026–2027</dd></dl>
+<dl><dt>Eligibility</dt><dd>Grades 6, 7 and 8</dd><dt>Duration</dt><dd>6-month course</dd><dt>Modules</dt><dd>Module 1 (3 months) and Module 2 (3 months). All modules are independent of each other.</dd><dt>Fee</dt><dd><span class="price">₹2,500</span> per module</dd><dt>Starts</dt><dd>During every academic year</dd></dl>
 <a class="btn gold" href="contact.html">Enquire about Olympiad training</a>
 </article>
 <article class="fbox alt rv" id="mental-maths">
@@ -418,6 +435,17 @@ courses = '''<section class="hero band page-hero">
 <dt>Highlights</dt><dd>Powerful mental maths techniques, step-by-step concept building, fun activities and speed drills, worksheets and practice sessions, certified and experienced trainers.</dd>
 <dt>Suitable for</dt><dd>Grades 6, 7 and 8</dd><dt>Timings</dt><dd>Flexible timings, weekend batches available</dd></dl>
 <a class="btn blue" href="contact.html">Book a spot</a>
+</article>
+<article class="fbox ymp rv" id="young-minds">
+<span class="tag">2026–27 · limited seats</span>
+<h3>Young Minds Program (YMP)</h3>
+<p class="tri">Focus · Memory · Concentration</p>
+<p>Boost your mind and focus with a calm, structured routine for young learners.</p>
+<dl><dt>What students practise</dt><dd><ul class="ticks"><li>Yoga asanas</li><li>Mudras</li><li>Pranayama techniques</li><li>Brain games &amp; activities</li></ul></dd>
+<dt>Benefits</dt><dd><ul class="ticks"><li>Improves focus &amp; memory</li><li>Reduces stress &amp; anxiety</li><li>Enhances academic performance</li></ul></dd>
+<dt>Highlights</dt><dd><ul class="ticks"><li>Daily focus exercises</li><li>Breathing techniques</li><li>Fun brain challenges</li><li>Relaxation &amp; mindfulness</li></ul></dd>
+<dt>Batches</dt><dd>Weekday &amp; weekend batches</dd></dl>
+<a class="btn gold" href="contact.html">Enquire about YMP</a>
 </article>
 </div>
 </div></section>
@@ -434,21 +462,22 @@ G = [
  ('grade-7', 'Grade 7 programme', 'grades'), ('grade-8', 'Grade 8 programme', 'grades'),
  ('grade-9', 'Grade 9 programme', 'grades'), ('grade-10', 'Grade 10 programme', 'grades'),
  ('grade-11', 'Grade 11 programme', 'grades'), ('grade-12', 'Grade 12 programme', 'grades'),
+ ('young-minds', 'Young Minds Program (YMP), 2026–27', 'posters'),
  ('banner', 'Caliber Education banner', 'posters'),
 ]
+GROUPS = [('posters', 'Programmes &amp; posters'), ('grades', 'CBSE grade programme sheets')]
 gallery = '''<section class="hero band page-hero">
 <div class="wrap"><div class="hero-top" style="padding-bottom:clamp(32px,4vw,56px)">
 <div><h1>Gallery</h1><p class="lead">Posters, programme sheets and updates from Caliber Education. Tap any picture to view it full size.</p></div>
-<aside class="info"><h2>Visit the centre</h2><p style="margin:0 0 14px">First Floor, Krupa Villa, Varadharajapuram Main Rd, Pallikaranai.</p><a class="btn blue" href="contact.html">Get directions</a></aside>
+<aside class="info"><h2>Visit the centre</h2><p style="margin:0 0 14px">First Floor, Krupa Villa, Varadharajapuram Main Rd, Pallikaranai / Medavakkam.</p><a class="btn blue" href="contact.html">Get directions</a></aside>
 </div></div>
 </section>
 <section class="band"><div class="wrap">
-<div class="filters tabs" role="group" aria-label="Filter pictures">
-<button type="button" data-f="all" aria-selected="true">All</button><button type="button" data-f="posters" aria-selected="false">Programmes & posters</button><button type="button" data-f="grades" aria-selected="false">Grade programme sheets</button>
-</div>
-<div class="masonry">''' + ''.join(
-    '<button type="button" class="shot" data-cat="%s" data-full="assets/gallery/%s.jpg" style="animation-delay:%dms"><img src="assets/gallery/%s-sm.jpg" alt="%s" loading="lazy"><span>%s</span></button>' % (c, f, 40 * i, f, t, t)
-    for i, (f, t, c) in enumerate(G)) + '''</div>
+''' + ''.join(
+    '<div class="ghead rv"><h2 id="g-%s">%s</h2><span>%d pictures</span></div><div class="masonry" aria-labelledby="g-%s">' % (cat, name, sum(1 for g in G if g[2] == cat), cat)
+    + ''.join('<button type="button" class="shot" data-cat="%s" data-full="assets/gallery/%s.jpg" style="animation-delay:%dms"><img src="assets/gallery/%s-sm.jpg" alt="%s" loading="lazy"><span>%s</span></button>' % (c, f, 40 * i, f, t, t)
+              for i, (f, t, c) in enumerate(g for g in G if g[2] == cat)) + '</div>'
+    for cat, name in GROUPS) + '''
 </div></section>
 <dialog id="lightbox" aria-label="Picture viewer"><div class="lb"><img id="lbImg" src="assets/gallery/banner.jpg" alt=""><p id="lbCap"></p>
 <div class="lbbar"><button type="button" id="lbPrev" aria-label="Previous picture">‹</button><button type="button" id="lbClose" aria-label="Close">×</button><button type="button" id="lbNext" aria-label="Next picture">›</button></div></div></dialog>
@@ -472,7 +501,7 @@ BUILDING = '''<svg viewBox="0 0 480 260" preserveAspectRatio="xMidYMax slice" ro
 <g><rect x="438" y="130" width="5" height="106" fill="#c9d1e8"/><path d="M440 130 q0 -14 -16 -14" fill="none" stroke="#c9d1e8" stroke-width="5"/><circle cx="424" cy="122" r="8" fill="#f5c842" class="glow"/></g>
 </svg>'''
 
-SUBJECTS = ['Mathematics (school)', 'IIT-JEE Foundation', 'Math Olympiad', 'Mental Maths', 'Quantitative Aptitude', 'Engineering Maths', 'Bridge Course']
+SUBJECTS = ['Mathematics (school)', 'IIT-JEE Foundation', 'Math Olympiad', 'Mental Maths', 'Quantitative Aptitude', 'Engineering Maths', 'Bridge Course', 'Young Minds Program']
 GRADES = ['Grade 6', 'Grade 7', 'Grade 8', 'Grade 9', 'Grade 10', 'Grade 11', 'Grade 12', 'Diploma', 'Engineering', 'College', 'Other']
 
 contact = '''<section class="hero band page-hero">
@@ -494,7 +523,7 @@ contact = '''<section class="hero band page-hero">
 <div class="f full"><span class="lbl">Tutoring for subject(s)</span><div class="chips" role="group" aria-label="Tutoring for subjects">''' + ''.join('<label><input type="checkbox" name="subjects" value="%s"%s>%s</label>' % (s, ' checked' if i == 0 else '', s) for i, s in enumerate(SUBJECTS)) + '''</div></div>
 <div class="f"><label for="parent">Parent name <em>*</em></label><input id="parent" name="parent" autocomplete="name" required><div class="err" aria-live="polite"></div></div>
 <div class="f"><label for="mobile">Contact mobile number <em>*</em></label><input id="mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="98765 43210" required><div class="err" aria-live="polite"></div></div>
-<div class="f full"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"><div class="err" aria-live="polite"></div></div>
+<div class="f full"><label for="address">Home address</label><textarea id="address" name="address" rows="2" autocomplete="street-address"></textarea><div class="err" aria-live="polite"></div></div>
 <div class="f full"><label for="message">Message</label><textarea id="message" name="message"></textarea></div>
 </div>
 <div class="cta-row" style="margin-top:20px"><button class="btn gold" type="submit">Prepare my enquiry</button></div>
@@ -508,16 +537,16 @@ contact = '''<section class="hero band page-hero">
 
 <div class="reach">
 <article class="card"><div class="ico">''' + ic('phone') + '''</div><div><h3>Mobile</h3><p><a href="tel:''' + PHONE1_TEL + '">' + PHONE1 + '</a><br><a href="tel:' + PHONE2_TEL + '">' + PHONE2 + '''</a></p></div></article>
-<article class="card"><div class="ico">''' + ic('chat') + '''</div><div><h3>WhatsApp</h3><p><a href="''' + WA + '">' + PHONE2 + '''</a></p></div></article>
+<article class="card"><div class="ico">''' + ic('chat') + '''</div><div><h3>WhatsApp</h3><p><a href="''' + WA + '">' + PHONE1 + '''</a></p></div></article>
 <article class="card"><div class="ico">''' + ic('mail') + '''</div><div><h3>Email</h3><p><a href="mailto:''' + EMAIL + '">' + EMAIL + '''</a></p></div></article>
-<article class="card"><div class="ico">''' + ic('pin') + '''</div><div><h3>Institute address</h3><p>''' + ADDRESS + '''</p><a class="more" href="''' + MAPS + '''">Open in Google Maps</a></div></article>
+<article class="card"><div class="ico">''' + ic('pin') + '''</div><div><h3>Caliber Education address</h3><p>''' + ADDRESS + '''</p><a class="more" href="''' + MAPS + '''">Open in Google Maps</a></div></article>
 <article class="card"><div class="ico">''' + ic('globe') + '''</div><div><h3>Website</h3><p><a href="https://www.calibereducation.in">www.calibereducation.in</a></p></div></article>
 </div>
 </div></section>'''
 
 page('index.html', 'Caliber Education',
      'Home page of a mathematics coaching centre website for Grades 6 to 12, in royal blue and gold. Visitors see an animated exercise book where an equation is solved with gold ticks, the learning cycle, programmes and contact details. A tuition centre or coaching class landing page.',
-     'Caliber Education, Pallikaranai, Chennai: focused Mathematics coaching for CBSE Grades 6–12, IIT-JEE Foundation, Math Olympiad and Engineering Maths.', home)
+     'Caliber Education, Pallikaranai / Medavakkam, Chennai: focused Mathematics coaching for CBSE Grades 6–12, IIT-JEE Foundation, Math Olympiad and Engineering Maths.', home)
 page('about.html', 'About Caliber Education',
      'About page of a mathematics coaching centre website. It introduces the centre’s founder, its commitment to making learning simple, and four teaching principles, with animated stacking blocks and small drawn diagrams in royal blue and gold.',
      'About Caliber Education: led by Mrs. Levae Pushpa, a postgraduate in Engineering with over a decade of teaching experience.', about)
@@ -526,8 +555,8 @@ page('courses.html', 'Caliber courses',
      'Mathematics programmes at Caliber Education: Grades 6–12 (CBSE), Engineering & Diploma maths, Maths Fluency Builder, Olympiad and IIT-JEE Foundation.', courses)
 page('gallery.html', 'Caliber gallery',
      'Gallery page of a mathematics coaching centre website: a masonry grid of programme posters and grade syllabus sheets that open full size in a viewer, with filters.',
-     'Posters and programme sheets from Caliber Education, Pallikaranai.', gallery)
+     'Posters and programme sheets from Caliber Education, Pallikaranai / Medavakkam.', gallery)
 page('contact.html', 'Contact Caliber Education',
      'Contact page of a mathematics coaching centre website. Parents fill in an enquiry form for a student and send it by WhatsApp or email, and see phone numbers, email and the address, beside an illustration of the centre’s building.',
-     'Contact Caliber Education: +91 93448 47179, +91 80560 01503, caliber4edu@gmail.com, Pallikaranai, Chennai 600100.', contact)
+     'Contact Caliber Education: +91 93448 47179, +91 80560 01503, caliber4edu@gmail.com, Pallikaranai / Medavakkam, Chennai 600100.', contact)
 print('built')

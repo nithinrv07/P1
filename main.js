@@ -115,7 +115,6 @@ if (tabs && syl) {
     $$('button', tabs).forEach(b => b.setAttribute('aria-selected', b.dataset.g === g));
     syl.innerHTML = SYL[g].map(([h, items], k) =>
       `<article class="card" style="animation-delay:${k * 60}ms"><h3><i></i>${esc(h)}</h3><ul>${items.map(t => `<li>${esc(t)}</li>`).join('')}</ul></article>`).join('');
-    $('#sylTitle').textContent = 'Grade ' + g + ' programme';
   };
   tabs.innerHTML = Object.keys(SYL).map(g => `<button type="button" role="tab" id="tab-${g}" data-g="${g}">Grade ${g}</button>`).join('');
   tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) render(b.dataset.g); });
@@ -163,7 +162,7 @@ if (form) {
     grade: v => !!v || 'Please choose the class.',
     parent: v => v.trim().length > 1 || 'Please enter a parent’s name.',
     mobile: v => /^(\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}$/.test(v.trim()) || 'Enter a 10-digit mobile number, for example 93448 47179.',
-    email: v => !v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) || 'This email looks incomplete, for example name@gmail.com.'
+    address: () => true
   };
   const check = (el) => {
     const r = rules[el.name]; if (!r) return true;
@@ -203,11 +202,11 @@ if (form) {
       'Tutoring for: ' + (d.subjects.length ? d.subjects.join(', ') : 'Mathematics'),
       'Parent: ' + d.parent,
       'Mobile: ' + d.mobile,
-      d.email && 'Email: ' + d.email,
+      d.address && 'Home address: ' + d.address,
       d.message && 'Message: ' + d.message
     ].filter(Boolean).join('\n');
     $('#summary').textContent = text;
-    $('#waLink').href = 'https://wa.me/918056001503?text=' + encodeURIComponent(text);
+    $('#waLink').href = 'https://wa.me/919344847179?text=' + encodeURIComponent(text);
     $('#mailLink').href = 'mailto:caliber4edu@gmail.com?subject=' + encodeURIComponent('Enquiry: ' + d.student + ', ' + d.grade) + '&body=' + encodeURIComponent(text);
     const done = $('#done'); done.classList.add('show'); done.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'});
   });
