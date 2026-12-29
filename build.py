@@ -81,7 +81,7 @@ def page(fname, title, search, desc, body):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="%s">
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
 %s
@@ -89,7 +89,7 @@ def page(fname, title, search, desc, body):
 %s
 </main>
 %s
-<script src="main.js?v=8"></script>
+<script src="main.js?v=10"></script>
 </body>
 </html>
 ''' % (title, search, desc, FONTS, header(fname), body, FOOTER)
@@ -332,7 +332,7 @@ about = '''<section class="hero band page-hero">
 <p>Under her leadership, Caliber Education focuses on building a learning environment where <strong>academic excellence</strong>, <strong>individual attention</strong> and <strong>continuous improvement</strong> remain central to every student’s educational journey.</p>
 </div>
 <div class="card founder rv">
-<svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="sp" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><circle cx="60" cy="60" r="56" fill="#e4aa16"/><circle cx="60" cy="60" r="48" fill="none" stroke="#0d255f" stroke-width="1.5"/><text font-family="Lexend,sans-serif" font-size="10.5" font-weight="600" fill="#0d255f" letter-spacing="1.5"><textPath href="#sp">CALIBER EDUCATION · LEARNING MADE SIMPLE ·</textPath></text><path d="M42 60 l12 13 l26 -28" fill="none" stroke="#0d255f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="sp" d="M60 60 m-45 0 a45 45 0 1 1 90 0 a45 45 0 1 1 -90 0"/></defs><circle cx="60" cy="60" r="58" fill="#e4aa16"/><circle cx="60" cy="60" r="54" fill="none" stroke="#0d255f" stroke-width="1"/><circle cx="60" cy="60" r="38" fill="#f5c842" stroke="#0d255f" stroke-width="1.5"/><g class="ring"><text font-family="Lexend,sans-serif" font-size="9.5" font-weight="600" fill="#0d255f" letter-spacing="1"><textPath href="#sp" textLength="280" lengthAdjust="spacing">CALIBER EDUCATION ★ LEARNING MADE SIMPLE ★</textPath></text></g><path d="M43 61 l11 12 l24 -27" fill="none" stroke="#0d255f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
 <div><h3>Mrs. Levae Pushpa</h3><p>Center head &amp; Lead trainer</p>
 <ul class="facts"><li>Postgraduate in Engineering</li><li>Over a decade of teaching, coaching and mentoring</li><li>Specialised coaching in Mathematics</li></ul></div>
 </div>
@@ -384,7 +384,7 @@ for k, n in enumerate(mlabels):
     msteps += ('<g class="drop" style="animation-delay:%.2fs"><rect x="22" y="%d" width="%d" height="58" rx="10" fill="%s"/>'
                '<text x="40" y="%d" font-family="Lexend,sans-serif" font-size="23" font-weight="600" fill="%s">%s</text></g>') % (
         .15 * k, y, w, cols[k], y + 37, tc, n)
-COURSE_SCENE_M = ('<svg class="m" viewBox="0 0 600 370" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'
+COURSE_SCENE_M = ('<svg class="m" viewBox="0 8 600 362" preserveAspectRatio="xMidYMax meet" aria-hidden="true">'
     '<rect x="-100" y="358" width="800" height="40" fill="#0a1d4b"/><rect x="-100" y="358" width="800" height="4" fill="#2b5bd0"/>'
     + msteps +
     '<g class="hopm" style="transform:translate(548px,57px)"><circle r="17" fill="#f5c842" stroke="#fff" stroke-width="4"/><path d="M-7 0 l4 5 l10 -11" fill="none" stroke="#0d255f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg>')
@@ -398,7 +398,7 @@ courses = '''<section class="hero band page-hero">
 </div>
 <aside class="info"><h2>Not sure which programme fits?</h2><p style="margin:0 0 14px">Tell us the class and school, and we’ll guide you.</p><a class="btn blue" href="contact.html">Send an enquiry</a></aside>
 </div>
-<div class="scene">''' + COURSE_SCENE.replace('<svg ', '<svg class="d" ', 1) + COURSE_SCENE_M + '''</div>
+<div class="scene steps">''' + COURSE_SCENE.replace('<svg ', '<svg class="d" ', 1) + COURSE_SCENE_M + '''</div>
 </div>
 </section>
 

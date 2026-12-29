@@ -24,6 +24,7 @@
 --ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
+main{overflow-x:hidden;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:var(--royal)}
@@ -126,7 +127,7 @@ p{margin:0 0 1em}
 @keyframes hop{0%,8%{transform:translate(174px,196px);opacity:1}12%{transform:translate(281px,130px)}16%,28%{transform:translate(388px,156px)}32%{transform:translate(495px,90px)}36%,48%{transform:translate(602px,116px)}52%{transform:translate(709px,50px)}56%,68%{transform:translate(816px,76px)}72%{transform:translate(923px,10px)}76%,90%{transform:translate(1030px,36px);opacity:1}96%{transform:translate(1030px,36px);opacity:0}97%{transform:translate(174px,196px);opacity:0}100%{transform:translate(174px,196px);opacity:1}}
 .needle{transform-box:view-box;transform-origin:100px 96px;animation:needle 5s var(--ease) infinite alternate}
 @keyframes needle{from{transform:rotate(-70deg)}to{transform:rotate(60deg)}}
-.seal{transform-box:fill-box;transform-origin:center;animation:orbit 30s linear infinite}
+.seal .ring{transform-origin:60px 60px;animation:orbit 30s linear infinite}
 .grow{transform-origin:left;animation:grow 1.4s var(--ease) both}
 @keyframes grow{from{transform:scaleX(0)}}
 .rise:nth-of-type(2){animation-delay:-1.3s}.rise:nth-of-type(3){animation-delay:-2.6s}
@@ -392,7 +393,18 @@ footer .cols{grid-template-columns:minmax(0,1fr)}
 .scene{height:240px}
 .scene svg.d{display:none}
 .scene svg.m{display:block}
-.page-hero .scene:has(>svg.m){height:240px}
+.page-hero .scene.steps{height:auto;margin-top:16px}
+.scene.steps svg.m{position:relative;inset:auto;height:auto}
+.top{--hh:104px}
+.top.scrolled{--hh:72px}
+.nav{min-height:var(--hh);gap:12px;transition:min-height .3s var(--ease)}
+.links{top:var(--hh)}
+.brand img{width:64px;height:64px;transition:width .3s var(--ease),height .3s var(--ease),transform .5s var(--ease)}
+.top.scrolled .brand img{width:46px;height:46px}
+.nav .word{font-size:clamp(21px,calc((100vw - 172px) / 9),27px);white-space:nowrap;transition:font-size .3s var(--ease)}
+.top.scrolled .nav .word{font-size:21px}
+.nav .word small{font-size:15px;margin-top:5px}
+.top.scrolled .nav .word small{font-size:13px;margin-top:3px}
 }
 @media(prefers-reduced-motion:reduce){
 *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
