@@ -81,7 +81,7 @@ def page(fname, title, search, desc, body):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="%s">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 %s
@@ -89,7 +89,7 @@ def page(fname, title, search, desc, body):
 %s
 </main>
 %s
-<script src="main.js?v=7"></script>
+<script src="main.js?v=8"></script>
 </body>
 </html>
 ''' % (title, search, desc, FONTS, header(fname), body, FOOTER)
@@ -445,7 +445,7 @@ courses = '''<section class="hero band page-hero">
 <dt>Benefits</dt><dd><ul class="ticks"><li>Improves focus &amp; memory</li><li>Reduces stress &amp; anxiety</li><li>Enhances academic performance</li></ul></dd>
 <dt>Highlights</dt><dd><ul class="ticks"><li>Daily focus exercises</li><li>Breathing techniques</li><li>Fun brain challenges</li><li>Relaxation &amp; mindfulness</li></ul></dd>
 <dt>Batches</dt><dd>Weekday &amp; weekend batches</dd></dl>
-<a class="btn gold" href="contact.html">Enquire about YMP</a>
+<div class="cta-row"><a class="btn gold" href="contact.html">Enquire about YMP</a><p class="offer"><b>20% off</b> on course fee · limited seats</p></div>
 </article>
 </div>
 </div></section>

@@ -229,6 +229,8 @@ p{margin:0 0 1em}
 .fbox ul{padding-left:20px;margin:0 0 12px}
 .fbox.ymp{grid-column:1/-1;background:var(--maroon)}
 .fbox.ymp .tag{background:var(--gold);color:#0d1b3e}
+.fbox.ymp .offer{margin:0;display:inline-block;line-height:1.5;padding:8px 16px;border:2px dashed var(--gold2);border-radius:18px;font-weight:700}
+.fbox.ymp .offer b{font:700 22px/1 Lexend,sans-serif;color:var(--gold2);white-space:nowrap;margin-right:4px;vertical-align:-2px}
 .fbox.ymp .tri{font:700 20px/1.3 Lexend,sans-serif;color:var(--gold2);margin:0 0 8px}
 .fbox.ymp dl{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:6px 28px}
 .fbox.ymp dt{grid-row:1}
