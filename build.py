@@ -81,7 +81,7 @@ def page(fname, title, search, desc, body):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="%s">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
 %s
@@ -89,7 +89,7 @@ def page(fname, title, search, desc, body):
 %s
 </main>
 %s
-<script src="main.js?v=10"></script>
+<script src="main.js?v=12"></script>
 </body>
 </html>
 ''' % (title, search, desc, FONTS, header(fname), body, FOOTER)
@@ -285,12 +285,12 @@ home = home.replace('<ol class="steps rv" style="counter-reset:s">', '<ol class=
 blocks = [('Foundation', 420, '#ffffff'), ('Clarity', 340, '#1d4fb8'), ('Confidence', 260, '#7d1f2e'), ('Excellence', 180, '#e4aa16')]
 bsvg = ''
 for k, (n, w, c) in enumerate(blocks):
-    y = 272 - 46 * (k + 1)
+    y = 272 - 42 * (k + 1)
     tc = '#0d1b3e' if c in ('#e4aa16', '#ffffff') else '#ffffff'
-    bsvg += ('<g class="drop" style="animation-delay:%.2fs"><rect x="%d" y="%d" width="%d" height="42" rx="8" fill="%s"/>'
+    bsvg += ('<g class="drop" style="animation-delay:%.2fs"><rect x="%d" y="%d" width="%d" height="38" rx="8" fill="%s"/>'
              '<rect x="%d" y="%d" width="%d" height="5" rx="2" fill="#fff" opacity=".18"/>'
              '<text x="600" y="%d" text-anchor="middle" font-family="Lexend,sans-serif" font-size="18" font-weight="600" fill="%s">%s</text></g>') % (
-        .2 + .25 * k, 600 - w // 2, y, w, c, 600 - w // 2 + 8, y + 5, w - 16, y + 28, tc, n)
+        .2 + .25 * k, 600 - w // 2, y, w, c, 600 - w // 2 + 8, y + 5, w - 16, y + 26, tc, n)
 ABOUT_SCENE = '''<svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Blocks stack up: foundation, clarity, confidence and excellence, topped with Caliber's gold tick.">
 ''' + SYMBOLS + '''
 <rect x="-100" y="272" width="1400" height="40" fill="#0a1d4b"/><rect x="-100" y="272" width="1400" height="4" fill="#2b5bd0"/>
@@ -298,7 +298,7 @@ ABOUT_SCENE = '''<svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice
 <circle class="circ" pathLength="1" cx="230" cy="190" r="62"/><path d="M168 190 H292 M230 128 V252"/>
 <path class="draw" pathLength="1" d="M900 250 A90 90 0 0 1 1080 250 Z"/><path d="M990 250 L1050 190"/></g>
 ''' + bsvg + '''
-<path class="drop" style="animation-delay:1.3s" d="M578 66 l14 14 l28 -30" fill="none" stroke="#f5c842" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="drop" style="animation-delay:1.3s" d="M578 84 l14 14 l28 -30" fill="none" stroke="#f5c842" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>'''
 
 PRINCIPLES = [
@@ -484,21 +484,31 @@ gallery = '''<section class="hero band page-hero">
 ''' + cta('See it for yourself', 'Come and meet us at the centre, or send an enquiry to book a visit.')
 
 # ---------- CONTACT ----------
-BUILDING = '''<svg viewBox="0 0 480 260" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of the Caliber Education centre on the first floor, with its sign lit up.">
-<circle cx="400" cy="50" r="22" fill="#f5c842" opacity=".85" class="glow"/>
-<rect x="0" y="236" width="480" height="24" fill="#0a1d4b"/><rect x="0" y="236" width="480" height="3" fill="#2b5bd0"/>
-<rect x="90" y="70" width="300" height="166" rx="6" fill="#eef1fb"/><rect x="90" y="70" width="300" height="10" fill="#c9d1e8"/>
-<rect x="80" y="62" width="320" height="12" rx="4" fill="#7d1f2e"/>
-<rect x="120" y="86" width="240" height="40" rx="6" fill="#0d255f"/>
-<image href="assets/logo-shield.png" x="128" y="89" width="34" height="34"/>
-<text x="170" y="112" font-family="Merriweather,Georgia,serif" font-weight="900" font-size="17" fill="#e4aa16">Caliber <tspan fill="#fff">Education</tspan></text>
-<g fill="#f5c842"><rect class="win" x="114" y="138" width="54" height="34" rx="4"/><rect class="win" x="186" y="138" width="54" height="34" rx="4"/><rect class="win" x="258" y="138" width="54" height="34" rx="4"/><rect class="win" x="330" y="138" width="40" height="34" rx="4"/></g>
-<path d="M90 182 H390" stroke="#c9d1e8" stroke-width="4"/>
-<rect x="114" y="194" width="54" height="30" rx="4" fill="#b8c3e2"/><rect x="306" y="194" width="64" height="30" rx="4" fill="#b8c3e2"/>
-<rect x="210" y="192" width="60" height="44" rx="4" fill="#1d4fb8"/><circle cx="258" cy="216" r="3" fill="#f5c842"/>
-<text x="240" y="186" text-anchor="middle" font-family="Lexend,sans-serif" font-size="11" font-weight="600" fill="#0d255f">KRUPA VILLA · FIRST FLOOR</text>
-<g><rect x="30" y="150" width="8" height="86" fill="#5b4a3a"/><circle cx="34" cy="140" r="30" fill="#1f7a4d"/><circle cx="20" cy="156" r="20" fill="#18663f"/><circle cx="48" cy="154" r="22" fill="#239058"/></g>
-<g><rect x="438" y="130" width="5" height="106" fill="#c9d1e8"/><path d="M440 130 q0 -14 -16 -14" fill="none" stroke="#c9d1e8" stroke-width="5"/><circle cx="424" cy="122" r="8" fill="#f5c842" class="glow"/></g>
+BUILDING = '''<svg viewBox="0 0 480 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Animated map: a route leads to the Caliber Education pin on Varadharajapuram Main Road, opposite VST Gym.">
+<rect width="480" height="260" fill="#0f2766"/>
+<g fill="#16347d">
+<rect x="12" y="14" width="92" height="40" rx="6"/><rect x="12" y="64" width="92" height="44" rx="6"/>
+<rect x="136" y="14" width="22" height="94" rx="6"/><rect x="246" y="78" width="118" height="32" rx="6"/>
+<rect x="394" y="14" width="80" height="40" rx="6"/><rect x="394" y="64" width="80" height="40" rx="6"/>
+<rect x="12" y="180" width="92" height="40" rx="6"/>
+<rect x="262" y="184" width="46" height="36" rx="6"/><rect x="318" y="182" width="46" height="38" rx="6"/><rect x="136" y="232" width="228" height="40" rx="6"/>
+<rect x="394" y="172" width="80" height="44" rx="6"/><rect x="394" y="226" width="80" height="40" rx="6"/>
+</g>
+<path d="M28 222 q-8 -16 8 -26 q14 -14 30 0 q18 6 8 24 z" fill="#1f7a4d" opacity=".8"/>
+<g fill="none" stroke="#2e56b8" stroke-linecap="round">
+<path d="M120 -10 V270" stroke-width="18"/><path d="M380 -10 V270" stroke-width="18"/><path d="M-10 238 H120" stroke-width="14"/>
+<path id="mainrd" d="M-20 150 C120 120 300 175 500 135" stroke-width="30"/>
+</g>
+<path d="M-20 150 C120 120 300 175 500 135" fill="none" stroke="#f5c842" stroke-opacity=".35" stroke-width="2" stroke-dasharray="10 12"/>
+<text font-family="Lexend,sans-serif" font-size="10" font-weight="600" letter-spacing="1.2" fill="#dbe3fb" dy="-18"><textPath href="#mainrd" startOffset="50%">VARADHARAJAPURAM MAIN RD</textPath></text>
+<g><rect x="164" y="182" width="84" height="38" rx="6" fill="#1d4fb8"/><path d="M177 201 h18 M179 195 v12 M193 195 v12" stroke="#f5c842" stroke-width="3" stroke-linecap="round" fill="none"/><text x="202" y="205" font-family="Lexend,sans-serif" font-size="10" font-weight="700" fill="#fff">VST GYM</text></g>
+<g><rect x="166" y="80" width="68" height="40" rx="6" fill="#eef1fb"/><rect x="162" y="76" width="76" height="8" rx="3" fill="#7d1f2e"/><g fill="#f5c842"><rect class="win" x="174" y="90" width="14" height="10" rx="2"/><rect class="win" x="193" y="90" width="14" height="10" rx="2"/><rect class="win" x="212" y="90" width="14" height="10" rx="2"/></g><rect x="192" y="106" width="16" height="14" rx="2" fill="#1d4fb8"/></g>
+<circle class="ripple" cx="200" cy="100" r="30" fill="none" stroke="#f5c842" stroke-width="3"/><circle class="ripple r2" cx="200" cy="100" r="30" fill="none" stroke="#f5c842" stroke-width="3"/>
+<path class="route" pathLength="1" d="M80 238 H110 Q120 238 120 228 V150 Q120 140 132 140 C150 139 170 146 188 145 Q200 145 200 134 V128" fill="none" stroke="#f5c842" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<g><circle cx="80" cy="238" r="9" fill="#fff"/><circle cx="80" cy="238" r="4" fill="#1d4fb8"/><text x="70" y="224" font-family="Lexend,sans-serif" font-size="11" font-weight="700" fill="#fff">You</text></g>
+<circle r="7" fill="#fff" stroke="#f5c842" stroke-width="3"><animateMotion dur="6s" repeatCount="indefinite" keyTimes="0;0.55;1" keyPoints="0;1;1" calcMode="linear" path="M80 238 H110 Q120 238 120 228 V150 Q120 140 132 140 C150 139 170 146 188 145 Q200 145 200 134 V128"/></circle>
+<g class="pinbob"><path d="M200 80 c-13 -15 -22 -24 -22 -37 a22 22 0 1 1 44 0 c0 13 -9 22 -22 37 z" fill="#e4aa16" stroke="#fff" stroke-width="3"/><circle cx="200" cy="43" r="15.5" fill="#0d255f"/><image href="assets/logo-shield.png" x="187" y="30" width="26" height="26"/></g>
+<g class="chip"><rect x="234" y="24" width="176" height="46" rx="12" fill="#fff"/><path d="M234 42 l-9 6 l9 6 z" fill="#fff"/><text x="246" y="44" font-family="Merriweather,Georgia,serif" font-size="13.5" font-weight="900" fill="#e4aa16">Caliber <tspan fill="#1d4fb8">Education</tspan></text><text x="246" y="60" font-family="Lexend,sans-serif" font-size="10" font-weight="600" fill="#41507a">Krupa Villa · First Floor</text></g>
 </svg>'''
 
 SUBJECTS = ['Mathematics (school)', 'IIT-JEE Foundation', 'Math Olympiad', 'Mental Maths', 'Quantitative Aptitude', 'Engineering Maths', 'Bridge Course', 'Young Minds Program']
@@ -557,6 +567,6 @@ page('gallery.html', 'Caliber gallery',
      'Gallery page of a mathematics coaching centre website: a masonry grid of programme posters and grade syllabus sheets that open full size in a viewer, with filters.',
      'Posters and programme sheets from Caliber Education, Pallikaranai / Medavakkam.', gallery)
 page('contact.html', 'Contact Caliber Education',
-     'Contact page of a mathematics coaching centre website. Parents fill in an enquiry form for a student and send it by WhatsApp or email, and see phone numbers, email and the address, beside an illustration of the centre’s building.',
+     'Contact page of a mathematics coaching centre website. Parents fill in an enquiry form for a student and send it by WhatsApp or email, and see phone numbers, email and the address, beside an animated map showing the way to the centre.',
      'Contact Caliber Education: +91 93448 47179, +91 80560 01503, caliber4edu@gmail.com, Pallikaranai / Medavakkam, Chennai 600100.', contact)
 print('built')
